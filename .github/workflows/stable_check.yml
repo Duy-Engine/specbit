@@ -1,0 +1,48 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install MoonBit toolchain
+        uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+
+      - name: moon version
+        run: moon version --all
+
+      - name: moon update
+        run: moon update
+
+      - name: moon check (all targets)
+        run: moon check --target all --deny-warn
+
+      - name: format diff
+        run: |
+          moon fmt
+          git diff --exit-code
+
+      - name: moon test (native)
+        run: moon test --target native
+
+      - name: specbit gate
+        run: moon run cmd/specbit -- check
+
+      - name: specbit run (native)
+        run: moon run cmd/specbit -- run
+
+      - name: specbit run (native + wasm-gc differential)
+        run: moon run cmd/specbit -- run --differential
+
+      - name: specbit report (json)
+        run: moon run cmd/specbit -- report --format json
+
+      - name: specbit report (html)
+        run: moon run cmd/specbit -- report --format html > report.html

@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "Duy-Engine/specbit/src/fnv"
+
+// Values
+pub fn fnv1a64_bytes(Bytes) -> UInt64
+
+pub fn fnv1a64_string(String) -> UInt64
+
+pub fn hash_lock(String) -> String
+
+pub fn hex16(UInt64) -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,18 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "Duy-Engine/specbit/src/target"
+
+import {
+  "Duy-Engine/specbit/src/check",
+  "Duy-Engine/specbit/src/diag",
+}
+
+// Values
+pub fn validate(@check.Project) -> Array[@diag.Diagnostic]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,45 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "Duy-Engine/specbit/src/check"
+
+import {
+  "Duy-Engine/specbit/src/diag",
+  "Duy-Engine/specbit/src/evidence",
+  "Duy-Engine/specbit/src/spec",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn check(Project) -> Array[@diag.Diagnostic]
+
+pub fn error_count(Array[@diag.Diagnostic]) -> Int32
+
+pub fn evidence_count(Array[@evidence.Evidence], String) -> Int32
+
+pub fn from_text(String, String, String, String) -> Project
+
+pub fn has_active_evidence(Array[@evidence.Evidence], String) -> Bool
+
+pub fn has_negative_control(Array[@evidence.Evidence], String) -> Bool
+
+pub fn has_positive_evidence(Array[@evidence.Evidence], String) -> Bool
+
+pub fn has_proposal(Array[@evidence.Evidence], String) -> Bool
+
+pub fn warning_count(Array[@diag.Diagnostic]) -> Int32
+
+// Errors
+
+// Types and methods
+#derive(@debug.Debug)
+pub(all) struct Project {
+  spec_file : String
+  evidence_file : String
+  statements : Array[@spec.Statement]
+  evidence : Array[@evidence.Evidence]
+  spec_issues : Array[@diag.Issue]
+  evidence_issues : Array[@diag.Issue]
+}
+
+// Type aliases
+
+// Traits

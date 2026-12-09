@@ -1,0 +1,46 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "Duy-Engine/specbit/src/spec"
+
+import {
+  "Duy-Engine/specbit/src/diag",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn find(Array[Statement], String) -> Statement?
+
+pub fn hash_matches(Statement) -> Bool
+
+pub fn parse(String) -> ParsedSpec
+
+// Errors
+
+// Types and methods
+#derive(@debug.Debug)
+pub(all) struct ParsedSpec {
+  statements : Array[Statement]
+  issues : Array[@diag.Issue]
+}
+
+#derive(@debug.Debug)
+pub(all) struct Statement {
+  id : String
+  statement : String
+  statement_hash : String
+  version : String
+  status : Status
+  source : String
+  note : String
+  line : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Status {
+  Active
+  Proposed
+  Gap
+}
+
+// Type aliases
+
+// Traits

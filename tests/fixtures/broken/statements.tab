@@ -1,0 +1,2 @@
+# Deliberately broken fixture: wrong hash and no evidence.
+broken.statement	This statement has a wrong hash lock.	0000000000000000	v0	active	src	-

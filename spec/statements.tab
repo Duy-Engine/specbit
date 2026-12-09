@@ -1,0 +1,20 @@
+# specbit seed: a small, executable MoonBit micro-spec.
+# The statement column is the source. The hash column locks the exact text.
+# Columns: id, statement, statement_hash, version, status, source, note
+# Status: active (gated), proposed (proposal only), gap (known, not defined).
+
+int.div_trunc	Integer division truncates toward zero: (-7) / 2 == -3 and 7 / (-2) == -3.	0a384325f514f3c7	v0	active	moonbit-docs/language/fundamentals	-
+int.mod_sign	Integer remainder takes the sign of the dividend: (-7) % 2 == -1 and 7 % (-2) == 1.	69ba739302a8f55f	v0	active	moonbit-docs/language/fundamentals	-
+string.length_utf16	String::length() returns the number of UTF-16 code units: "月".length() == 1 and "😀".length() == 2.	e279f98cfadd9677	v0	active	moonbit-docs/language/fundamentals	-
+string.to_bytes_utf16	String::to_bytes() returns UTF-16LE bytes: "hello".to_bytes().length() == 10; UTF-8 bytes come from @encoding/utf8.encode.	2478957c8eaf4d55	v0	active	moonbit-docs/language/fundamentals	-
+array.length	Array::length() returns the number of elements.	4d6dfcefdc5ea556	v0	active	moonbit-docs/language/fundamentals	-
+bool.short_circuit	&& and || short-circuit: the right operand is not evaluated when the left operand decides the result.	c7c1dd22b7129684	v0	active	moonbit-docs/language/fundamentals	-
+int.to_string	Int::to_string() uses base 10 and a leading '-' for negative values.	957fc44f3a47ea0d	v0	active	moonbit-docs/language/fundamentals	-
+string.concat	String concatenation with + returns a new string with the operands' UTF-16 code units in order.	c588b14e2d2eff58	v0	active	moonbit-docs/language/fundamentals	-
+array.push	Array::push appends one element and increases length by one.	b3cade2e20912018	v0	active	moonbit-docs/language/fundamentals	-
+option.map	Option::map applies the function only to Some and preserves None.	e3c6e89a87b264fc	v0	active	moonbit-docs/api/option	-
+float.nan_compare	NaN compares unequal to every value, including itself; a cross-backend test is required before this becomes active.	26a2dcdbb9fbfa6f	v0	gap	moonbit-docs/language/fundamentals	Needs a dedicated test on native, wasm-gc and js.
+string.contains	String::contains(sub) reports whether sub occurs in the string: "abc".contains("b") is true and "abc".contains("z") is false.	0f57de5a79bc8df6	v0	active	moonbit-docs/api/string	-
+option.unwrap_or	Option::unwrap_or returns the contained value for Some and the fallback for None: Some(2).unwrap_or(5) == 2 and (None : Int?).unwrap_or(5) == 5.	9277db546ab2eb91	v0	active	moonbit-docs/api/option	-
+char.to_int	Char::to_int returns the Unicode scalar value as an integer: 'A'.to_int() == 65.	1a62bd453a3d3ba7	v0	active	moonbit-docs/api/char	-
+int.divmod_roundtrip	For positive a and b, (a / b) * b + (a % b) == a.	a8558a06a5763aa3	v0	active	moonbit-docs/language/fundamentals	-

@@ -1,0 +1,19 @@
+# specbit seed evidence: MoonBit tests linked to statements.
+# Columns: case_id, kind, target, statement_id, provenance, expected, note
+# provenance 'hand' = human-written evidence; 'ai-*' is reserved for proposals.
+
+int.div.trunc	test	src/seed/seed_test.mbt::int division truncates	int.div_trunc	hand	pass	-
+int.mod.sign	test	src/seed/seed_test.mbt::int remainder sign follows dividend	int.mod_sign	hand	pass	-
+string.length.utf16	test	src/seed/seed_test.mbt::string length counts UTF-16 code units	string.length_utf16	hand	pass	-
+string.to_bytes.utf16	test	src/seed/seed_test.mbt::string to_bytes is UTF-16LE	string.to_bytes_utf16	hand	pass	-
+array.length	test	src/seed/seed_test.mbt::array length	array.length	hand	pass	-
+bool.short_circuit	test	src/seed/seed_test.mbt::short circuit avoids right operand	bool.short_circuit	hand	pass	-
+int.to_string	test	src/seed/seed_test.mbt::int to_string uses base 10	int.to_string	hand	pass	-
+string.concat	test	src/seed/seed_test.mbt::string concatenation preserves order	string.concat	hand	pass	-
+array.push	test	src/seed/seed_test.mbt::array push grows length by one	array.push	hand	pass	-
+option.map	test	src/seed/seed_test.mbt::option map preserves none	option.map	hand	pass	-
+string.contains	test	src/seed/seed_test.mbt::string contains	string.contains	hand	pass	-
+option.unwrap_or	test	src/seed/seed_test.mbt::option unwrap_or	option.unwrap_or	hand	pass	-
+char.to_int	test	src/seed/seed_test.mbt::char to int	char.to_int	hand	pass	-
+int.divmod.roundtrip	claim	src/seed/claim_test.mbt::divmod roundtrip	int.divmod_roundtrip	hand	pass	positive relation
+int.divmod.roundtrip.neg	negative	src/seed/claim_test.mbt::divmod roundtrip negative control	int.divmod_roundtrip	hand	fail	negative control; #skip so plain moon test stays green

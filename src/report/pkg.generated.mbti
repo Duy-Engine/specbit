@@ -1,0 +1,34 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "Duy-Engine/specbit/src/report"
+
+import {
+  "Duy-Engine/specbit/src/check",
+  "Duy-Engine/specbit/src/diag",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn html(@check.Project, Array[@diag.Diagnostic]) -> String
+
+pub fn json_summary(@check.Project, Array[@diag.Diagnostic]) -> String
+
+pub fn markdown(@check.Project, Array[@diag.Diagnostic]) -> String
+
+pub fn summary(@check.Project) -> Summary
+
+// Errors
+
+// Types and methods
+#derive(@debug.Debug)
+pub(all) struct Summary {
+  statements : Int32
+  active : Int32
+  proposed : Int32
+  gaps : Int32
+  evidence : Int32
+  active_covered : Int32
+}
+
+// Type aliases
+
+// Traits

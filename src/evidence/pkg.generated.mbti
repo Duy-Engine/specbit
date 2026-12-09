@@ -1,0 +1,49 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "Duy-Engine/specbit/src/evidence"
+
+import {
+  "Duy-Engine/specbit/src/diag",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn parse(String) -> ParsedEvidence
+
+// Errors
+
+// Types and methods
+#derive(@debug.Debug)
+pub(all) struct Evidence {
+  case_id : String
+  kind : EvidenceKind
+  target : String
+  statement_id : String?
+  provenance : String
+  expected : Expected
+  note : String
+  line : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum EvidenceKind {
+  Test
+  Claim
+  Proposal
+  Negative
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Expected {
+  Pass
+  Fail
+}
+
+#derive(@debug.Debug)
+pub(all) struct ParsedEvidence {
+  evidence : Array[Evidence]
+  issues : Array[@diag.Issue]
+}
+
+// Type aliases
+
+// Traits

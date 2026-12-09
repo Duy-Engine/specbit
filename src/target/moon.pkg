@@ -1,0 +1,9 @@
+import {
+  "moonbitlang/x/fs",
+  "Duy-Engine/specbit/src/check",
+  "Duy-Engine/specbit/src/diag",
+}
+
+import {
+  "Duy-Engine/specbit/src/fnv",
+} for "test"

@@ -1,0 +1,43 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "Duy-Engine/specbit/src/diag"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn error(String, String, Int32, String) -> Diagnostic
+
+pub fn print(Diagnostic) -> Unit
+
+pub fn severity_label(Severity) -> String
+
+pub fn warning(String, String, Int32, String) -> Diagnostic
+
+// Errors
+
+// Types and methods
+#derive(@debug.Debug)
+pub(all) struct Diagnostic {
+  code : String
+  severity : Severity
+  file : String
+  line : Int32
+  message : String
+}
+
+#derive(@debug.Debug)
+pub(all) struct Issue {
+  line : Int32
+  message : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Severity {
+  Error
+  Warning
+}
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,7 @@
+import {
+  "moonbitlang/core/env",
+  "Duy-Engine/specbit/src/cli",
+  "Duy-Engine/specbit/src/runner",
+}
+
+pkgtype(kind: "executable")

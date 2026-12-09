@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "Duy-Engine/specbit/src/cli"
+
+// Values
+pub const DEFAULT_EVIDENCE : String = "evidence/expect.tsv"
+
+pub const DEFAULT_SPEC : String = "spec/statements.tab"
+
+pub const VERSION : String = "0.3.0"
+
+pub fn run(Array[String]) -> Int32
+
+pub fn usage() -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

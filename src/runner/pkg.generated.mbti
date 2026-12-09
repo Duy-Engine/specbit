@@ -1,0 +1,52 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "Duy-Engine/specbit/src/runner"
+
+import {
+  "Duy-Engine/specbit/src/check",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn classify(String) -> Outcome
+
+pub fn label(Outcome) -> String
+
+pub fn matches(Bool, Outcome) -> Bool
+
+pub fn plan(@check.Project) -> Array[RunCase]
+
+pub async fn run(Array[String]) -> Int32
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Outcome {
+  Passed
+  Failed
+  NoTests
+  Many
+  Unknown
+}
+
+#derive(@debug.Debug)
+pub(all) struct RunCase {
+  case_id : String
+  path : String
+  test_name : String
+  kind : RunKind
+  expected_pass : Bool
+  reason : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum RunKind {
+  Test
+  Claim
+  Negative
+  Skip
+}
+
+// Type aliases
+
+// Traits

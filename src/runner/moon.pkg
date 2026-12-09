@@ -1,0 +1,26 @@
+import {
+  "Duy-Engine/specbit/src/check",
+  "Duy-Engine/specbit/src/evidence",
+}
+
+#cfg(target="native")
+import {
+  "Duy-Engine/specbit/src/cli",
+  "Duy-Engine/specbit/src/diag",
+  "Duy-Engine/specbit/src/project",
+  "Duy-Engine/specbit/src/target",
+}
+
+#cfg(target="native")
+import {
+  "moonbitlang/core/async/process",
+}
+
+#cfg(not(target="native"))
+import {
+  "moonbitlang/core/async",
+}
+
+import {
+  "Duy-Engine/specbit/src/fnv",
+} for "test"
